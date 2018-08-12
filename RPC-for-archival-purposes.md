@@ -1,4 +1,4 @@
-#Archival potential of RPC calls
+# RPC for archival purposes
 
 IsthmusCrypto
 
