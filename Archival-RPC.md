@@ -1,4 +1,6 @@
-IsthmusCrypto scratchpad for potential of RCP interaction for archiving alternative transactions. 
+#Archival potential of RPC calls
+
+IsthmusCrypto
 
 ## Target blocks
 The archival nodes caught two different blocks at height 1636647... Let's use this to see what can be fished out via RPC. Here are the two blocks, as recorded in `/opt/monerodarchive/archive.log`
