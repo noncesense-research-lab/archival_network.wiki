@@ -53,34 +53,8 @@ curl -X POST http://127.0.0.1:18081/json_rpc -d '{"jsonrpc":"2.0","id":"0","meth
 
 ## Query by hash
 
-### Orange block
-__How can I find its hash to query via RPC??__
-I believe the answer is here?
-
-```
-map@MAP-FRANKFURT-0:~/monero_archival_project/scripts$ grep 'HEIGHT 1636647' ~/.bitmonero/bitmonero.lo* -A 3
-/home/map/.bitmonero/bitmonero.log:HEIGHT 1636647, difficulty:	53198323707
-/home/map/.bitmonero/bitmonero.log-block reward: 4.117313238290(4.079570938290 + 0.037742300000), coinbase_blob_size: 94, cumulative size: 140393, 221(2/115)ms
-/home/map/.bitmonero/bitmonero.log-2018-08-11 15:40:08.503	[P2P8]	INFO 	blockchain	src/cryptonote_core/blockchain.cpp:3693	Height: 1636648 blob: 94 cumm: 140393 p/t: 221 (2/115/0/0/0/1/4/98/0/0/3)ms
-/home/map/.bitmonero/bitmonero.log-2018-08-11 15:40:08.514	[P2P6]	INFO 	blockchain.db.lmdb	src/blockchain_db/lmdb/db_lmdb.cpp:580	[check_and_resize_for_batch] checking DB size
---
-/home/map/.bitmonero/bitmonero.log:2018-08-11 15:41:00.040	[P2P8]	INFO 	global	src/cryptonote_core/blockchain.cpp:1563	----- BLOCK ADDED AS ALTERNATIVE ON HEIGHT 1636647
-/home/map/.bitmonero/bitmonero.log-id:	<f8b4ada9fcae3fbf14733de543cf917c43bd18d86d2e77539b4a57a822ba08cb>
-/home/map/.bitmonero/bitmonero.log-PoW:	<5db9c064625aa7c020501fde9efe91a6ccca7c24ebc1ff9576b7c00f00000000>
-/home/map/.bitmonero/bitmonero.log-difficulty:	53198323707
---
-/home/map/.bitmonero/bitmonero.log:HEIGHT 1636647, difficulty:	53198323707
-/home/map/.bitmonero/bitmonero.log-block reward: 4.117313238290(4.079570938290 + 0.037742300000), coinbase_blob_size: 94, cumulative size: 140393, 142(0/54)ms
-/home/map/.bitmonero/bitmonero.log-2018-08-11 15:41:00.362	[P2P8]	INFO 	blockchain	src/cryptonote_core/blockchain.cpp:3693	Height: 1636648 blob: 94 cumm: 140393 p/t: 142 (0/54/0/0/0/2/3/83/0/0/4)ms
-/home/map/.bitmonero/bitmonero.log-2018-08-11 15:41:00.407	[P2P9]	INFO 	net.p2p.msg	src/cryptonote_protocol/cryptonote_protocol_handler.inl:1609	[13.125.122.37:37780 INC] Received NOTIFY_RESPONSE_CHAIN_ENTRY: m_block_ids.size()=3, m_start_height=1636646, m_total_height=1636649
---
-/home/map/.bitmonero/bitmonero.log:2018-08-11 15:41:00.473	[P2P8]	INFO 	global	src/cryptonote_core/blockchain.cpp:1563	----- BLOCK ADDED AS ALTERNATIVE ON HEIGHT 1636647
-/home/map/.bitmonero/bitmonero.log-id:	<b4f9a75e797cffe733db05f2d82f9aa97bd72f5211906e4fd8ed765e83123095>
-/home/map/.bitmonero/bitmonero.log-PoW:	<d90b02a399410dd8199cf71fc678b5c2af3d20339e69d71db740b30d00000000>
-/home/map/.bitmonero/bitmonero.log-difficulty:	53198323707
-```
-
 ### Blue block
+This became the main chain, so querying it is easy:
 ```
 $ curl -X POST http://127.0.0.1:18081/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_block_header_by_hash","params":{"hash":"f8b4ada9fcae3fbf14733de543cf917c43bd18d86d2e77539b4a57a822ba08cb"}}' -H 'Content-Type: application/json'
 {
@@ -108,3 +82,40 @@ $ curl -X POST http://127.0.0.1:18081/json_rpc -d '{"jsonrpc":"2.0","id":"0","me
   }
 }
 ```
+
+### Orange block
+First we must find its ID
+```
+$ grep 'HEIGHT 1636647' ~/.bitmonero/bitmonero.lo* -A 3
+/home/map/.bitmonero/bitmonero.log:HEIGHT 1636647, difficulty:	53198323707
+/home/map/.bitmonero/bitmonero.log-block reward: 4.117313238290(4.079570938290 + 0.037742300000), coinbase_blob_size: 94, cumulative size: 140393, 221(2/115)ms
+/home/map/.bitmonero/bitmonero.log-2018-08-11 15:40:08.503	[P2P8]	INFO 	blockchain	src/cryptonote_core/blockchain.cpp:3693	Height: 1636648 blob: 94 cumm: 140393 p/t: 221 (2/115/0/0/0/1/4/98/0/0/3)ms
+/home/map/.bitmonero/bitmonero.log-2018-08-11 15:40:08.514	[P2P6]	INFO 	blockchain.db.lmdb	src/blockchain_db/lmdb/db_lmdb.cpp:580	[check_and_resize_for_batch] checking DB size
+--
+/home/map/.bitmonero/bitmonero.log:2018-08-11 15:41:00.040	[P2P8]	INFO 	global	src/cryptonote_core/blockchain.cpp:1563	----- BLOCK ADDED AS ALTERNATIVE ON HEIGHT 1636647
+/home/map/.bitmonero/bitmonero.log-id:	<f8b4ada9fcae3fbf14733de543cf917c43bd18d86d2e77539b4a57a822ba08cb>
+/home/map/.bitmonero/bitmonero.log-PoW:	<5db9c064625aa7c020501fde9efe91a6ccca7c24ebc1ff9576b7c00f00000000>
+/home/map/.bitmonero/bitmonero.log-difficulty:	53198323707
+--
+/home/map/.bitmonero/bitmonero.log:HEIGHT 1636647, difficulty:	53198323707
+/home/map/.bitmonero/bitmonero.log-block reward: 4.117313238290(4.079570938290 + 0.037742300000), coinbase_blob_size: 94, cumulative size: 140393, 142(0/54)ms
+/home/map/.bitmonero/bitmonero.log-2018-08-11 15:41:00.362	[P2P8]	INFO 	blockchain	src/cryptonote_core/blockchain.cpp:3693	Height: 1636648 blob: 94 cumm: 140393 p/t: 142 (0/54/0/0/0/2/3/83/0/0/4)ms
+/home/map/.bitmonero/bitmonero.log-2018-08-11 15:41:00.407	[P2P9]	INFO 	net.p2p.msg	src/cryptonote_protocol/cryptonote_protocol_handler.inl:1609	[13.125.122.37:37780 INC] Received NOTIFY_RESPONSE_CHAIN_ENTRY: m_block_ids.size()=3, m_start_height=1636646, m_total_height=1636649
+--
+/home/map/.bitmonero/bitmonero.log:2018-08-11 15:41:00.473	[P2P8]	INFO 	global	src/cryptonote_core/blockchain.cpp:1563	----- BLOCK ADDED AS ALTERNATIVE ON HEIGHT 1636647
+/home/map/.bitmonero/bitmonero.log-id:	<b4f9a75e797cffe733db05f2d82f9aa97bd72f5211906e4fd8ed765e83123095>
+/home/map/.bitmonero/bitmonero.log-PoW:	<d90b02a399410dd8199cf71fc678b5c2af3d20339e69d71db740b30d00000000>
+/home/map/.bitmonero/bitmonero.log-difficulty:	53198323707
+```
+We are looking for block `b4f9a75e797cffe733db05f2d82f9aa97bd72f5211906e4fd8ed765e83123095` 
+```
+$ curl -X POST http://127.0.0.1:18081/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_block_header_by_hash","params":{"hash":"b4f9a75e797cffe733db05f2d82f9aa97bd72f5211906e4fd8ed765e83123095"}}' -H 'Content-Type: application/json'
+{
+  "error": {
+    "code": -32700,
+    "message": "Parse error"
+  },
+  "id": 0,
+  "jsonrpc": ""
+```
+Is this truly a parse error? The syntax is exactly the same for querying the blue block by has and the orange block by has. Can RPC not access alternative blocks? Or is this error incorrectly labeled?
