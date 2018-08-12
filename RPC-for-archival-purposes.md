@@ -84,7 +84,7 @@ $ curl -X POST http://127.0.0.1:18081/json_rpc -d '{"jsonrpc":"2.0","id":"0","me
 ```
 
 ### Orange block
-First we must find its ID
+This is the original block, that became orphaned when an alternative 1636647 and 1636648 were released later. First we must find its ID:
 ```
 $ grep 'HEIGHT 1636647' ~/.bitmonero/bitmonero.lo* -A 3
 /home/map/.bitmonero/bitmonero.log:HEIGHT 1636647, difficulty:	53198323707
