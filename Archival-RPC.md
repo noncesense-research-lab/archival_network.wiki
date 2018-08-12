@@ -52,7 +52,7 @@ curl -X POST http://127.0.0.1:18081/json_rpc -d '{"jsonrpc":"2.0","id":"0","meth
 ## Query by hash
 
 ### Orange block
-How can I find its hash to query RPC??
+__How can I find its hash to query via RPC??__
 
 ### Blue block
 ```
