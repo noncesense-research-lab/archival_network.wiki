@@ -2,19 +2,19 @@
 
 Recent [conversations about the transition to a fixed ringsize](https://github.com/monero-project/monero/issues/4229) included requests for evidence that custom ringsizes are detrimental to Monero privacy.
 
-The community has already reached a broad consensus in favor of fixed ring sizes, motivated by several statistically-sound arguments articulated in the above link. Since custom (> default) ringsizes become a distinguishing feature for those transactions, they are no longer indistinguishable from the rest of the anonymity set using the mandatory ringsize (> 95% of transactions).
+The community has already reached a broad consensus in favor of fixed ringsizes, motivated by several statistically-sound arguments articulated in the above link. Since custom (> default) ringsizes become a distinguishing feature for those transactions, they are no longer indistinguishable from the rest of the anonymity set using the mandatory ringsize (> 95% of transactions).
 
-(General background on empirical analysis of the Monero blockchain can be found [in this post](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html) and the [references therein](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html))
+*(general background on empirical analysis of the Monero blockchain can be found [in this post](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html) and the [references therein](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html))*
 
 ### Theory
 
-*(rough estimate with several approximations)* Suppose `X(R)` is the fraction of transactions in the recent zone use a ringsize > `R` (e.g. from [stoffu's charts](ttps://stoffu.github.io/diff-chart/), `X(40) ~ 0.02`, i.e. 98% of txns use < 40 ring members)
+*(rough estimate with several approximations)* Suppose `X(R)` is the fraction of transactions in the recent zone use a ringsize > `R` (e.g. from [stoffu's charts](https://stoffu.github.io/diff-chart/), `X(40) ~ 0.02`, i.e. 98% of txns use < 40 ring members)
 
-Taking into account random selection of large ring-size decoys: define `P(R,M)` as the probability of including an extant output made by a ring size > `R` in your new transaction with `M` ring members. `P(R,M) ~ X(R)*M`
+Taking into account random selection of large ring-size decoys: define `P(R,M)` as the probability of including an extant output made by a ringsize > `R` in your new transaction with `M` ring members. `P(R,M) ~ X(R)*M`
 
-The likelihood of an N-long chain of sequential transactions *each* including an made by > `R` ring members would be `P(R,M)^N = [X(R)*M]^N`, right? In other words, there vanishingly small chance of finding 3 txns in a row with ring size > 40…             
+The likelihood of an N-long chain of sequential transactions *each* including an made by > `R` ring members would be `P(R,M)^N = [X(R)*M]^N`, right? In other words, there vanishingly small chance of finding 3 txns in a row with ringsize > 40…             
 
-Note that the above statistics only consider the chances for decoy selection, and do not take into account that a custom ringsize is itself uncommon. Thus the practical probability `P(R,M)^N` of these large ring-size chains occurring is even (significantly) more unlikely than calculated above, if one takes into account the inherent improbability of non-default ring sizes.
+Note that the above statistics only consider the chances for decoy selection, and do not take into account that a custom ringsize is itself uncommon. Thus the practical probability `P(R,M)^N` of these large ring-size chains occurring is even (significantly) more unlikely than calculated above, if one takes into account the inherent improbability of non-default ringsizes.
 
 ### Motivation
 
