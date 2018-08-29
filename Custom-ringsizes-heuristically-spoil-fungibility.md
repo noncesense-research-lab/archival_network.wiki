@@ -1,3 +1,6 @@
+### TL;DR:
+This wiki page documents how a series of Monero transactions can be traced by two known analyses (unusual ring size and churn timing). Furthermore, a new heuristic is discovered: identifying sets of transactions with non-standard decoy selection algorithms!
+
 ### Background
 
 Recent [conversations about the transition to a fixed ringsize](https://github.com/monero-project/monero/issues/4229) included requests for evidence that custom ringsizes are detrimental to Monero privacy.
