@@ -28,11 +28,11 @@ The owner churned six times, with their wallet ringsize = 41 for all six transac
 
 After a few hours of churning with massive ringsizes, the owner has “secretly/anonymously” moved the funds from the output mentioned above into transaction `739b86beb402422da5191857639eca36bc949664ded045a36d9f291424e6ba64`
 
-### See for yourself:
+### See for yourself!
 
 It’s easiest to follow yourself if you view the [ending transaction](https://moneroexplorer.com/tx/739b86beb402422da5191857639eca36bc949664ded045a36d9f291424e6ba64/1), then follow the churn upstream. Scroll to the bottom, click “more details”, then you can just follow the flow in reverse by clicking on the ring members.
 
-### Flow of funds through outputs.
+### Flow of funds through outputs
 
 -  48f0a7cf371fff4bb594b36bf5a03974ee9bf639943dc18b1a4c13745fdb6b20 // 1647658
 -  2fe08801f6010933e094cde35c10e4473d500debf0a1430c439809f8333029f0 // 1647672
