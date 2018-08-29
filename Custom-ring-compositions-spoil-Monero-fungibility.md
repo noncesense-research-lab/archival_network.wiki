@@ -27,7 +27,7 @@ I thought it would be fun to show an example demonstrating the damage that large
 
 It is trivial to follow the flow of funds from output `48f0a7cf371fff4bb594b36bf5a03974ee9bf639943dc18b1a4c13745fdb6b20`
 
-The owner churned six times, with their wallet ringsize = 41 for all six transactions, so the funds can be traced via the naked eye and a blockchain explorer. In all txns, output being actual spent sticks out like a sore thumb from the decoys. {7, 8, 7, 7, 8, 11, 7, 8, **41**, 7, 8, 8, 7, 7, 7, …}
+The owner churned a handful of times, with their wallet ringsize = 41 for all transactions, so the funds can be traced via the naked eye and a blockchain explorer. In all txns, output being actual spent sticks out like a sore thumb from the decoys. {7, 8, 7, 7, 8, 11, 7, 8, **41**, 7, 8, 8, 7, 7, 7, …}
 
 After a few hours of churning with massive ringsizes, the owner has “secretly/anonymously” moved the funds from the output mentioned above into transaction `739b86beb402422da5191857639eca36bc949664ded045a36d9f291424e6ba64`
 
