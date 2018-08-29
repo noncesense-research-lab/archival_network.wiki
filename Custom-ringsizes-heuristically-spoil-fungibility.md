@@ -49,7 +49,7 @@ This entity made several critical mistakes while using Monero.
 
 2) The **guess-newest heuristic** is accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent.
 
-3) Furthermore, the entity used a *non-standard* decoy selection algorithm. Normally, over 50% of decoys are selected from the recent zone, i.e. the last 1.8 days. This user included nearly no decoys from the recent zone, and used an unusual distribution of outputs generated in the last year or so. See below:
+3) Furthermore, the entity used a **non-standard decoy selection algorithm**. Normally, over 50% of decoys are selected from the recent zone, i.e. the last 1.8 days. This user included nearly no decoys from the recent zone, and used an unusual distribution of outputs generated in the last year or so. See below:
 
 ![Wrong decoy selection](https://raw.githubusercontent.com/Mitchellpkt/monero_archival_project/master/misc/wrong_decoy_algo.png)
 
