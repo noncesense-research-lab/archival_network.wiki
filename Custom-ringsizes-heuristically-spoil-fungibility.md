@@ -5,8 +5,8 @@ Recent [conversations about the transition to a fixed ringsize](https://github.c
 The community has already reached a broad consensus in favor of fixed ring sizes, motivated by several statistically-sound arguments articulated in the above link. Since custom (> default) ringsizes become a distinguishing feature for those transactions, they are no longer indistinguishable from the rest of the anonymity set using the mandatory ringsize (> 95% of transactions).
 
 ### Theory
-*(rough estimate with several approximations)* Suppose `X(R)` is the fraction of transactions in the recent zone use a ringsize > `R` (e.g. from [stoffu's charts](ttps://stoffu.github.io/diff-chart/
-), `X(40) ~ 0.02`, i.e. 98% of txns use < 40 ring members)
+
+*(rough estimate with several approximations)* Suppose `X(R)` is the fraction of transactions in the recent zone use a ringsize > `R` (e.g. from [stoffu's charts](ttps://stoffu.github.io/diff-chart/), `X(40) ~ 0.02`, i.e. 98% of txns use < 40 ring members)
 
 Taking into account random selection of large ring-size decoys: define `P(R,M)` as the probability of including an extant output made by a ring size > `R` in your new transaction with `M` ring members. `P(R,M) ~ X(R)*M`
 
@@ -43,7 +43,7 @@ It’s easiest to follow yourself if you view the [ending transaction](https://m
 
 This entity made several critical mistakes while using Monero.
 
-1) ** Using a non-default ringsize**, across all transactions. The chain of transactions each include one signer that was created with exactly 41 ring members is a dead giveaway.
+1) Use of a **non-default ringsize**, across all transactions. The chain of transactions each include one signer that was created with exactly 41 ring members is a dead giveaway.
 
 2) The **guess-first heuristic** is fully accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent.
 
