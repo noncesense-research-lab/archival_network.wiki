@@ -45,12 +45,12 @@ This entity made several critical mistakes while using Monero.
 
 1) Use of a **non-default ringsize**, across all transactions. The chain of transactions each include one signer that was created with exactly 41 ring members is a dead giveaway.
 
-2) The **guess-first heuristic** is fully accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent.
+2) The **guess-newest heuristic** is accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent.
 
 3) Did they use a non-standard decoy selection algorithm??? Return to this...
 
 ### Interpretation
 
-The custom ring-sizes and poor churn practices (rapid timing) allow us to follow Moneroj from output `84bd1a6571e69f970df62b6fdfcdda54052416716632260a86ca18fb33483736` through 9 levels of churn.
+The custom ring-sizes and poor churn practices (rapid timing) allow us to follow Moneroj from output `84bd1a6571e69f970df62b6fdfcdda54052416716632260a86ca18fb33483736` through 6 levels of churn identified by ring member size (and 3 more levels appear to be probabilistically traceable using the guess-newest heuristic and the timing of the churn)
 
 Whether this is the true flow of funds, or an attempt to frame a different user... either case is indicative of a local breakdown in fungibility (I should not be able to make my transactions "look like" somebody else's transactions, or else a few things have gone wrong!)
