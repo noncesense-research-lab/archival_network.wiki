@@ -14,7 +14,11 @@ Here are logs from proximate blocks:
 2018-08-11 15:41:50.102	[P2P2] [MAIN H=1636649 MRT=1534002061 NRT=1534002110.102]
 ```
 
+### Notation
+
 Let [HH,TT] represent a block by the last two digits of its height and last two digits of its (spoofable) miner-reported timestamp. TT can be left blank (e.g. [HH,**] if there is only one known version of a block at that height)
+
+### Observations
 
 There are a few things to note: 
 
@@ -24,9 +28,11 @@ There are a few things to note:
 
 3) Block 1636648 was received before block 1636647
 
+### Interpretation
+
 The "original" block for H=*47 (i.e. [47,02] the first version shared with the Monero network at large) followed H=[46,**] by a 10-minute wait time. I think in the interim, somebody mined their own version ([47,05]), but didn't share it with the network until they also solved [48,08]. 
 
-They then shared their [47,05] and [48,08] with the network, kicking the original [47,02] off the main chain.
+Only then, did the miner share their [47,05] and [48,08] blocks with the network, kicking the original [47,02] off the main chain.
 
 This phenomenon was simultaneously observed on several MAP nodes (on a few continents).
 
