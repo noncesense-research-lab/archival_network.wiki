@@ -1,0 +1,56 @@
+### Background
+
+Recent [conversations about the transition to a fixed ringsize](https://github.com/monero-project/monero/issues/4229) included requests for evidence that custom ringsizes are detrimental to Monero privacy.
+
+The community has already reached a broad consensus in favor of fixed ring sizes, motivated by several statistically-sound arguments articulated in the above link. Since custom (> default) ringsizes become a distinguishing feature for those transactions, they are no longer indistinguishable from the rest of the anonymity set using the mandatory ringsize (> 95% of transactions).
+
+### Theory
+*(rough estimate with several approximations)* Suppose `X(R)` is the fraction of transactions in the recent zone use a ringsize > `R` (e.g. from [stoffu's charts](ttps://stoffu.github.io/diff-chart/
+), `X(40) ~ 0.02`, i.e. 98% of txns use < 40 ring members)
+
+Taking into account random selection of large ring-size decoys: define `P(R,M)` as the probability of including an extant output made by a ring size > `R` in your new transaction with `M` ring members. `P(R,M) ~ X(R)*M`
+
+The likelihood of an N-long chain of sequential transactions *each* including an made by > `R` ring members would be `P(R,M)^N = [X(R)*M]^N`, right? In other words, there vanishingly small chance of finding 3 txns in a row with ring size > 40…             
+
+Note that the above statistics only consider the chances for decoy selection, and do not take into account that a custom ringsize is itself uncommon. Thus the practical probability `P(R,M)^N` of these large ring-size chains occurring is even (significantly) more unlikely than calculated above, if one takes into account the inherent improbability of non-default ring sizes.
+
+### Motivation
+
+I thought it would be fun to show an example demonstrating the damage that large ringsizes can cause! Fishing around for signatures of anomalous behaviors falls right in the ballpark of #noncesense-research-lab :- ) 
+
+### A case study in worse practices
+
+It is trivial to follow the flow of funds from output `48f0a7cf371fff4bb594b36bf5a03974ee9bf639943dc18b1a4c13745fdb6b20`
+
+The owner churned six times, with their wallet ringsize = 41 for all six transactions, so the funds can be traced via the naked eye and a blockchain explorer. In all txns, output being actual spent sticks out like a sore thumb from the decoys. {7, 8, 7, 7, 8, 11, 7, 8, **41**, 7, 8, 8, 7, 7, 7, …}
+
+After a few hours of churning with massive ringsizes, the owner has “secretly/anonymously” moved the funds from the output mentioned above into transaction `739b86beb402422da5191857639eca36bc949664ded045a36d9f291424e6ba64`
+
+### See for yourself:
+
+It’s easiest to follow yourself if you view the [ending transaction](https://moneroexplorer.com/tx/739b86beb402422da5191857639eca36bc949664ded045a36d9f291424e6ba64/1), then follow the churn upstream. Scroll to the bottom, click “more details”, then you can just follow the flow in reverse by clicking on the ring members.
+
+### Flow of funds through outputs.
+
+-  48f0a7cf371fff4bb594b36bf5a03974ee9bf639943dc18b1a4c13745fdb6b20 // 1647658
+-  2fe08801f6010933e094cde35c10e4473d500debf0a1430c439809f8333029f0 // 1647672
+-  2c102ff223e2b5245e2f9bd80ffc96b1f3a97c4ec438d8132b54a9834ced95b8 // 1647688
+-  ffef5289b8cb4436a856e3844d8d18f29936eb7eec196bc03c77235d4b6987de // 1647738
+-  c9d4f3eca931ae4d48fe848cd37ba71822ae9c6e45e25669105da12a3384a3dc // 1647762
+-  3265790a08280e1818baede64f03912c8522fe7ed62e7c3fe6f3a4c43c1f04bd // 1647810
+
+### Churn failures
+
+This entity made several critical mistakes while using Monero.
+
+1) ** Using a non-default ringsize**, across all transactions. The chain of transactions each include one signer that was created with exactly 41 ring members is a dead giveaway.
+
+2) The **guess-first heuristic** is fully accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent.
+
+3) Did they use a non-standard decoy selection algorithm??? Return to this...
+
+### Interpretation
+
+The custom ring-sizes and poor churn practices (rapid timing) allow us to follow Moneroj from output `84bd1a6571e69f970df62b6fdfcdda54052416716632260a86ca18fb33483736` through 9 levels of churn.
+
+Whether this is the true flow of funds, or an attempt to frame a different user... either case is indicative of a local breakdown in fungibility (I should not be able to make my transactions "look like" somebody else's transactions, or else a few things have gone wrong!)
