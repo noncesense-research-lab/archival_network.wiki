@@ -20,7 +20,7 @@ Note that the above statistics only consider the chances for decoy selection, an
 
 I thought it would be fun to show an example demonstrating the damage that large ringsizes can cause! Fishing around for signatures of anomalous behaviors falls right in the ballpark of #noncesense-research-lab :- ) 
 
-### A case study in worse practices
+### A case study in worst practices
 
 It is trivial to follow the flow of funds from output `48f0a7cf371fff4bb594b36bf5a03974ee9bf639943dc18b1a4c13745fdb6b20`
 
@@ -41,7 +41,7 @@ It’s easiest to follow yourself if you view the [ending transaction](https://m
 -  c9d4f3eca931ae4d48fe848cd37ba71822ae9c6e45e25669105da12a3384a3dc // 1647762
 -  3265790a08280e1818baede64f03912c8522fe7ed62e7c3fe6f3a4c43c1f04bd // 1647810
 
-### Churn failures
+### Three distinct failures
 
 This entity made several critical mistakes while using Monero.
 
@@ -55,6 +55,6 @@ This entity made several critical mistakes while using Monero.
 
 ### Interpretation
 
-The custom ring-sizes and poor churn practices (rapid timing) allow us to follow Moneroj from output `84bd1a6571e69f970df62b6fdfcdda54052416716632260a86ca18fb33483736` through 6 levels of churn identified by ring member size (and 3 more levels appear to be probabilistically traceable using the guess-newest heuristic and the timing of the churn)
+The custom ring-sizes and poor churn practices (rapid timing) allow us to follow Moneroj from output `84bd1a6571e69f970df62b6fdfcdda54052416716632260a86ca18fb33483736` through 6 levels of churn identified by ring member size (and 3 more levels appear to be likely assignable based on timing and peculiar decoy selection)
 
 Whether this is the true flow of funds, or an attempt to frame a different user... either case is indicative of a local breakdown in fungibility (I should not be able to make my transactions "look like" somebody else's transactions, or else a few things have gone wrong!)
