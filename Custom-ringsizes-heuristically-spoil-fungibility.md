@@ -45,11 +45,11 @@ It’s easiest to follow yourself if you view the [ending transaction](https://m
 
 This entity made several critical mistakes while using Monero.
 
-1) Use of a **non-default ringsize**, across all transactions. The chain of transactions each include one signer that was created with exactly 41 ring members is a dead giveaway.
+1) Use of a **non-default ringsize**, across all transactions. The chain of transactions that each include one signer was created from exactly 41 ring members is a dead giveaway.
 
-2) The **guess-newest heuristic** is accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent.
+2) The **guess-newest heuristic** (described [here]((https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html)) is accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent. Given 1 hour churn time and 40 decoys, there should be *plenty* of newer outputs used as ring members. This peculiarity leads us to failure #3:
 
-3) Furthermore, the entity used a **non-standard decoy selection algorithm**. Normally, over 50% of decoys are selected from the recent zone, i.e. the last 1.8 days. This user included nearly no decoys from the recent zone, and used an unusual distribution of outputs generated in the last year or so. Lets take a look at that final transaction, for example:
+3) The entity used a **non-standard decoy selection algorithm**. Normally, over 50% of decoys are selected from the recent zone, i.e. the last 1.8 days. This user included nearly no decoys from the recent zone, and used an unusual distribution of outputs generated in the last year or so. Lets take a look at that final transaction, for example:
 
 ![Wrong decoy selection](https://raw.githubusercontent.com/Mitchellpkt/monero_archival_project/master/misc/wrong_decoy_algo.png)
 
