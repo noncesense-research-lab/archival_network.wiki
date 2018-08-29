@@ -2,7 +2,7 @@
 
 Recent [conversations about the transition to a fixed ringsize](https://github.com/monero-project/monero/issues/4229) included requests for evidence that custom ringsizes are detrimental to Monero privacy.
 
-The community has already reached a broad consensus in favor of fixed ringsizes, motivated by several statistically-sound arguments articulated in the above link. Since custom (> default) ringsizes become a distinguishing feature for those transactions, they are no longer indistinguishable from the rest of the anonymity set using the mandatory ringsize (> 95% of transactions).
+The community has already reached a broad consensus in favor of fixed ringsizes, motivated by several statistically-sound arguments articulated in the above link. Since custom (> default) ringsizes become a distinguishing feature for those transactions, they are no longer indistinguishable from the rest of the anonymity pool that is using the mandatory ringsize (> 95% of transactions).
 
 *(general background on empirical analysis of the Monero blockchain can be found [in this post](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html) and the [references therein](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html))*
 
