@@ -4,6 +4,8 @@ Recent [conversations about the transition to a fixed ringsize](https://github.c
 
 The community has already reached a broad consensus in favor of fixed ring sizes, motivated by several statistically-sound arguments articulated in the above link. Since custom (> default) ringsizes become a distinguishing feature for those transactions, they are no longer indistinguishable from the rest of the anonymity set using the mandatory ringsize (> 95% of transactions).
 
+(General background on empirical analysis of the Monero blockchain can be found [in this post](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html) and the [references therein](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html))
+
 ### Theory
 
 *(rough estimate with several approximations)* Suppose `X(R)` is the fraction of transactions in the recent zone use a ringsize > `R` (e.g. from [stoffu's charts](ttps://stoffu.github.io/diff-chart/), `X(40) ~ 0.02`, i.e. 98% of txns use < 40 ring members)
