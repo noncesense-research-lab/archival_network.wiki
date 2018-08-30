@@ -14,20 +14,20 @@ Height  // NRTs (HH:MM:SS)
 `NRT(H,x)` is the timestamp when the node received the `x`th copy of the block at height `H`.
 
 ### Block discovery waiting time
-How long did it take for somebody to solve block H?
+How long did it take for somebody to solve block `H`?
 
 `W(H) := NRT(H,first) - NRT(H-1, first)`
 
-A histogram of this quantity over many H's tells us about mining activity (see its equivalent in MRTs in [altchain_temporal_study.ipynb](https://github.com/Mitchellpkt/monero_archival_project/blob/master/analyses/altchain_temporal_study.ipynb))
+A histogram of this quantity over a range of heights tells us about mining activity (see its equivalent in MRTs in [altchain_temporal_study.ipynb](https://github.com/Mitchellpkt/monero_archival_project/blob/master/analyses/altchain_temporal_study.ipynb))
 
 ### Broadcast delay &/or timestamp spoofing
-Difference between block's miner reported timestamp (MRT) and actual broadcast to network. Maybe call this D for 'delay'
+Difference between block's miner reported timestamp (MRT) and actual broadcast to network. Maybe call this `D` for 'delay'
 
 `D(H) = NRT(H,first) - MRT(H)` 
 
 *(don't need to specify first or last for MRT since it will be the same in all copies)*
 
-A histogram of this quantity over many H's would theoretically provide information about latency etc. However, there is a lot of timestamp spoofing, which becomes the more interesting feature of this histogram (included in [block_timestamp_analysis.ipynb](https://github.com/Mitchellpkt/monero_archival_project/blob/master/analyses/block_timestamp_analysis.ipynb))
+A histogram of this quantity over a range of heights would theoretically provide information about latency etc. However, there is a lot of timestamp spoofing, which becomes the more interesting feature of this histogram (included in [block_timestamp_analysis.ipynb](https://github.com/Mitchellpkt/monero_archival_project/blob/master/analyses/block_timestamp_analysis.ipynb))
 
 ### Block broadcast window
 What is the time difference between first and last receipt of a certain block by a given node?
