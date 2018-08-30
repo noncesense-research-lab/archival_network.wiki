@@ -15,7 +15,7 @@ The community has already reached a broad consensus in favor of fixed ringsizes,
 
 Taking into account random selection of large ring-size decoys: define `P(R,M)` as the probability of including an extant output made by a ringsize > `R` in your new transaction with `M` ring members. `P(R,M) ~ X(R)*M`
 
-The likelihood of an N-long chain of sequential transactions *each* including an made by > `R` ring members would be `P(R,M)^N = [X(R)*M]^N`, right? In other words, there vanishingly small chance of finding 3 txns in a row with ringsize > 40…             
+The likelihood of an N-long chain of sequential transactions *each* including an extant output made by > `R` ring members would be `P(R,M)^N = [X(R)*M]^N`, right? In other words, there's vanishingly small chance of finding 3 txns in a row with ringsize > 40…             
 
 Note that the above statistics only consider the chances for decoy selection, and do not take into account that a custom ringsize is itself uncommon. Thus the practical probability `P(R,M)^N` of these large ring-size chains occurring is even (significantly) more unlikely than calculated above, if one takes into account the inherent improbability of non-default ringsizes.
 
