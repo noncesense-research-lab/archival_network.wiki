@@ -1,4 +1,5 @@
-Let's say we have a table of block ID and node receipt timestamps (NRTs) for an archival node.
+Let's say we have a table of block ID and node receipt timestamps (NRTs) for an archival node. For simplicity in defining terms, assume alternative blocks have been filtered/excluded, therefore there is only one (main-chain) solved version of the block at each height (and the node sometimes receives/relays multiple copies).
+
 
 ```
 Height  // NRTs (HH:MM:SS)
