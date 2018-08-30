@@ -1,4 +1,9 @@
+## Notation and Notes
+`NRT(H,x)` is the timestamp when the node received the `x`th copy of the block at height `H`.
+
 For simplicity in defining terms, assume alternative blocks have been filtered/excluded, therefore there is only one (main-chain) solved version of the block at each height (and the node sometimes receives/relays multiple copies).
+
+## Example log
 
 Let's say we have a table of block ID and node receipt timestamps (NRTs) for an archival node:
 ```
@@ -11,8 +16,7 @@ Height  // NRTs (HH:MM:SS)
 1643589 // 00:07:04, 00:07:14, 00:07:18, 00:07:21
 ```
 
-### Notation
-`NRT(H,x)` is the timestamp when the node received the `x`th copy of the block at height `H`.
+## Metrics
 
 ### Block discovery waiting time
 How long did it take for somebody to solve block `H`?
