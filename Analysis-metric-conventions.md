@@ -3,8 +3,8 @@ For simplicity in defining terms, assume alternative blocks have been filtered/e
 Let's say we have a table of block ID and node receipt timestamps (NRTs) for an archival node:
 ```
 Height  // NRTs (HH:MM:SS)
-   H    // NRT(H,1), NRT(H,2), NRT(H,3), ...
 ------------------------------------------------------------
+   H    // NRT(H,1), NRT(H,2), NRT(H,3), ...
 1643586 // 00:00:00, 00:00:04, 00:00:09
 1643587 // 00:02:05, 00:02:06, 00:02:11, 00:03:00, 00:03:12
 1643588 // 00:04:06, 00:05:00, 00:07:05
