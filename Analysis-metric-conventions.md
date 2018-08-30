@@ -13,33 +13,45 @@ Height  // NRTs (HH:MM:SS)
 
 ### Block discovery waiting time
 How long did it take for somebody to solve block H?
+
 `W(H) := NRT(H,first) - NRT(H-1, first)`
+
 A histogram of this quantity over many H's tells us about mining activity (see its equivalent in MRTs in [altchain_temporal_study.ipynb](https://github.com/Mitchellpkt/monero_archival_project/blob/master/analyses/altchain_temporal_study.ipynb))
 
 ### Broadcast delay &/or timestamp spoofing
-Difference between block's miner timestamp and actual broadcast to network
-Maybe call this D for 'delay'
+Difference between block's miner timestamp and actual broadcast to network. Maybe call this D for 'delay'
+
 `D(H) = NRT(H,first) - MRT(H)` 
+
 *(don't need to specify first or last for MRT since it will be the same in all copies)*
+
 A histogram of this quantity over many H's would theoretically provide information about latency etc. However, there is a lot of timestamp spoofing, which becomes the more interesting feature of this histogram (included in [block_timestamp_analysis.ipynb](https://github.com/Mitchellpkt/monero_archival_project/blob/master/analyses/block_timestamp_analysis.ipynb))
 
 ### Block broadcast window
 What is the time difference between first and last receipt of a certain block by a given node?
+
 `B(H) := NRT(H,last) - NRT(H,first)`
+
 What are the implications? What would a histogram of this show us? Essentially, the time envelope for bursts of network activity around block discovery times. This might be an interesting way to heuristically detect a running node by network traffic rates, even if actual content is concealed by VPN, etc.
 
 ### Block receipt count
 How many times do we receive a copy of a given block?
+
 `C(H) := # of NRT entries for height H`
+
 What does this tell us?
 
 ### Global block propagation time
-How long does it take for a broadcast to propagate across the network to the last node. Use extended notation: `NRT(N,H,x)` indicating the timestamp when MAP node `N` received the `x`th copy of block at height `H`
+How long does it take for a broadcast to propagate across the network to the last node. Use extended notation: 
+
+`NRT(N,H,x)` indicating the timestamp when MAP node `N` received the `x`th copy of block at height `H`
 
 Suppose MAP node 'orange' is the first to hear a block, and MAP node 'ginger' is the last to hear about that block. Then we are interested in 
+
 `G(H) := NRT(ginger, H, first) - NRT(orange, H, first)`
 
 More generally,
+
 `G(H) := NRT(first node, H, first copy) - NRT(last node, H, first copy)`
 
 This would be very interesting for both blocks and transactions - and can be used to estimate the expected number of orphaned blocks due to natural causes.
