@@ -1,7 +1,15 @@
-## Notation and Notes
-`NRT(H,x)` is the timestamp when the node received the `x`th copy of the block at height `H`.
+## Notes
+
+Goal: Provide standard terminology/notation/definitions for commonly-encountered metrics in MAP discussion. 
+
+Feel free to edit this page - there are more quantities that are not included yet, and some of the terminology could use improvements.
 
 For simplicity in defining terms, assume alternative blocks have been filtered/excluded, therefore there is only one (main-chain) solved version of the block at each height (and the node sometimes receives/relays multiple copies).
+
+While this page currently refers to 'blocks', most of the metrics can be directly applied to transaction propagation logs as well, since MAP records txn NRTs.
+
+## Notation
+`NRT(H,x)` is the timestamp when the node received the `x`th copy of the block at height `H`.
 
 ## Example log
 
@@ -61,4 +69,4 @@ More generally,
 
 `G(H) := NRT(first node, H, first copy) - NRT(last node, H, first copy)`
 
-This would be very interesting for both blocks and transactions - and can be used to estimate the expected number of orphaned blocks due to natural causes.
+This metric (especially with respect to block propagation time) can be used to estimate the expected number of orphaned blocks due to natural causes.
