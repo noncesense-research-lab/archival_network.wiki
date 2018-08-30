@@ -3,13 +3,13 @@ Let's say we have a table of block ID and node receipt timestamps (NRTs) for an 
 ```
 Height  // NRTs (HH:MM:SS)
 1643586 // 00:00:00, 00:00:04, 00:00:09
-1643587 // 00:02:05, 00:02:06, 00:02:11, 00:03:00
+1643587 // 00:02:05, 00:02:06, 00:02:11, 00:03:00, 00:03:12
 1643588 // 00:04:06, 00:05:00, 00:07:05
 1643589 // 00:07:04, 00:07:14, 00:07:18, 00:07:21
 ```
 
 ### Notation
-`NRT(H,x)` is the `x`th time that we received a copy of block `H`
+`NRT(H,x)` is the timestamp when the node received the `x`th copy of the block at height `H`.
 
 ### Block discovery waiting time
 How long did it take for somebody to solve block H?
