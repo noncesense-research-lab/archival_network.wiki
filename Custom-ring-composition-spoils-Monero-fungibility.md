@@ -1,3 +1,6 @@
+# Editing Custom ring composition spoils Monero fungibility
+Documentation by IsthmusCrypto
+
 ### TL;DR:
 This wiki page documents how a series of Monero transactions can be traced by two known analyses (unusual ring size and churn timing). Furthermore, a new heuristic is discovered: identifying sets of transactions with non-standard decoy selection algorithms!
 
