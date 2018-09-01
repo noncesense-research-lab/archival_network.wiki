@@ -66,3 +66,11 @@ The custom ring-sizes and poor churn practices (rapid timing) allow us to follow
 Regardless of whether this is the true flow of funds, or an attempt to frame a different user, either case is indicative of a local breakdown in fungibility. (I should not be able to make my transactions "look like" somebody else's transactions, or else a few things have gone wrong!). Perhaps it is some mixing service for old outputs? Unknown at the moment, analysis pending.
 
 **While Monero blockchain analysis has been previously discussed with respect to churn timing and ring size, the activity investigated here suggests another novel approach for heuristic linking: identify set(s) of transactions whose ring members have an age distribution that varies *significantly* from the decoy selection algorithm used during that era.** Extreme deviations (e.g. a uniform variation instead of triangular) provide partial fingerprinting for transactions that may have been generated from the same software or entity. (If two transactions are suspected to be linked due to other heuristics, then a matching non-standard decoy age profile would provide strong statistical support for the possible connection.)
+
+## Is this MyMonero paranoia mode?
+*(Section under construction)*
+
+SWIM sent a 41-ring member [transaction](https://moneroexplorer.com/tx/d0274cb2c6aa07ed1616036f3b0ef910d9c98cca35a5f65ce6dc8b5cec5dbba5/1) using MyMonero.com web interface, with ID: d0274cb2c6aa07ed1616036f3b0ef910d9c98cca35a5f65ce6dc8b5cec5dbba5
+
+The distribution is roughly triangular, but does not sample > 50% of outputs from the recent zone.
+![MyMonero_test](https://raw.githubusercontent.com/Mitchellpkt/monero_archival_project/master/misc/MyMonero_TEST_41_ring_member.png)
