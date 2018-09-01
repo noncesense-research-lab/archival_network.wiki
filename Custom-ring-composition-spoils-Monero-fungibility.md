@@ -55,7 +55,7 @@ This entity made several critical mistakes while using Monero.
 
 2) The **guess-newest heuristic** (described [here](https://getmonero.org/2018/03/29/response-to-an-empirical-analysis-of-traceability.html)) is accurate across all churn steps. Despite having 40 decoys, the output being spent is always the most recent. Given 1 hour churn time and 40 decoys, there should be *plenty* of newer outputs used as ring members. This peculiarity leads us to failure #3:
 
-3) The entity used a **non-standard decoy selection algorithm**. Normally, over 50% of decoys are selected from the recent zone, i.e. the last 1.8 days. This user included nearly no decoys from the recent zone, and used an unusual distribution of outputs generated in the last year or so. Lets take a look at that final transaction, for example: *(quick exploratory plot, not polished)*
+3) The entity used a **non-standard decoy selection algorithm**. Normally, over 50% of decoys are selected from the recent zone, i.e. the last 1.8 days. This user included nearly no decoys from the recent zone, and used an unusual distribution of outputs generated in the last year or so. Lets take a look at the [1379...b164 transaction] again (https://moneroexplorer.com/tx/739b86beb402422da5191857639eca36bc949664ded045a36d9f291424e6ba64/1), for example: *(quick exploratory plot, not polished)*
 
 ![Wrong decoy selection](https://raw.githubusercontent.com/Mitchellpkt/monero_archival_project/master/misc/wrong_decoy_algo.png)
 
