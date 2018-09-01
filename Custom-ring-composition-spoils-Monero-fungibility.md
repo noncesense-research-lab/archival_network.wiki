@@ -1,4 +1,4 @@
-# Editing Custom ring composition spoils Monero fungibility
+# Custom ring composition spoils Monero fungibility
 *Documentation by IsthmusCrypto*
 
 ### TL;DR:
