@@ -70,7 +70,8 @@ Regardless of whether this is the true flow of funds, or an attempt to frame a d
 ## Is this MyMonero paranoia mode?
 *(Section under construction)*
 
-SWIM sent a 41-ring member [transaction](https://moneroexplorer.com/tx/d0274cb2c6aa07ed1616036f3b0ef910d9c98cca35a5f65ce6dc8b5cec5dbba5/1) using MyMonero.com web interface, with ID: d0274cb2c6aa07ed1616036f3b0ef910d9c98cca35a5f65ce6dc8b5cec5dbba5
+NRL sent a 41-ring member [transaction](https://moneroexplorer.com/tx/d0274cb2c6aa07ed1616036f3b0ef910d9c98cca35a5f65ce6dc8b5cec5dbba5/1) using MyMonero.com web interface, with ID: d0274cb2c6aa07ed1616036f3b0ef910d9c98cca35a5f65ce6dc8b5cec5dbba5
 
 The distribution is roughly triangular, but does not sample > 50% of outputs from the recent zone.
+
 ![MyMonero_test](https://raw.githubusercontent.com/Mitchellpkt/monero_archival_project/master/misc/MyMonero_TEST_41_ring_member.png)
