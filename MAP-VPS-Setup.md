@@ -279,9 +279,13 @@ Todo - logrotated.
 # collectd Setup (TODO)
 
 ## Install
-Todo
 
-## Configure
+    apt−get install collectd collectd-utils
+
+## Quick Configuration
+Copy ```map_vps_setup_files/collectd.conf``` into ```/etc/collectd/collectd.conf```.
+
+## Full Configuration
 1. Edit the file ```/etc/collectd/collectd.conf``` and enable the plugin "Network". The other plugins (cpu, df etc..) have been already enabled . [A list of plugins that can be set up.](https://collectd.org/wiki/index.php/Table_of_Plugins)
 
     TODO: add lists of plugins enabled.
@@ -289,8 +293,22 @@ Todo
 2. Add the following block in Plugin configuration section
 
 ```
-<Plugin "network">
-    Server "204.44.66.93" "25826"
+<Plugin processes>
+	CollectFileDescriptor true
+	CollectContextSwitch true
+	Process "monerod-archive-v7"
+</Plugin>
+
+<Plugin ping>
+    Host "204.44.66.93"
+    Interval 1.0
+    Timeout 0.9
+    TTL 255
+    MaxMissed -1
+</Plugin>
+
+<Plugin network>
+	Server "204.44.66.93" "25826"
 </Plugin>
 ```
 
