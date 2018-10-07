@@ -1,6 +1,6 @@
 # MAP VPS Setup - DRAFT
 
-**Neptune Research 100718**
+Authors: @neptuneresearch @serhack
 
 # OS Setup
 
@@ -277,4 +277,24 @@ Todo - logrotated.
 
 
 # collectd Setup (TODO)
-Todo - collectd.
+
+## Install
+Todo
+
+## Configure
+1. Edit the file ```/etc/collectd/collectd.conf``` and enable the plugin "Network". The other plugins (cpu, df etc..) have been already enabled . [A list of plugins that can be set up.](https://collectd.org/wiki/index.php/Table_of_Plugins)
+
+    TODO: add lists of plugins enabled.
+
+2. Add the following block in Plugin configuration section
+
+```
+<Plugin "network">
+    Server "204.44.66.93" "25826"
+</Plugin>
+```
+
+204.44.66.93 is where Grafana and InfluxDB are installed.
+
+3. Go to Grafana dashboard. Select the appropriate hostname and then it will show you the new data! 
+(It may take some minutes to fetch data).
