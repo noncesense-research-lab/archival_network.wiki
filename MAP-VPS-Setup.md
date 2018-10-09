@@ -1,6 +1,13 @@
-# MAP VPS Setup - DRAFT
+# MAP VPS Setup
 
 Authors: @neptuneresearch @serhack
+
+## Usage
+See ```/map_vps_setup_files``` for the configuration files referenced in this document.  
+  
+See ```/map_vps_setup_scripts``` for bash scripts referenced in each section.  
+The first script ```0_map_vps_setup.sh``` will set all of the scripts as executable and proceed to run them all, pausing for user keypress after each section completes.
+
 
 # OS Setup
 
@@ -17,10 +24,10 @@ This may cause the ```grub``` installer to appear. If it does:
 4. Choose not to install ```grub```
 
 
-## Unattended-upgrades (TODO: DEBIAN)
+## Unattended-upgrades
 
 This may already be installed.  
-See [Automatic Updates](https://help.ubuntu.com/lts/serverguide/automatic-updates.html) for more information.
+See [Automatic Updates](https://wiki.debian.org/UnattendedUpgrades) for more information.
 
     sudo apt install unattended-upgrades
 
@@ -68,8 +75,8 @@ All MAP nodes must be in the **UTC time zone** in order to standardize the times
 ## Hostname MAP-CITY-X
 Set the hostname to ```MAP-CITY-X```, where ```CITY``` is the city where the server is physically located, and ```X``` is the index of the server in that city starting at 0. Example: ```MAP-TOKYO-0```
 
-    echo "MAP-CITY-0" > /etc/hostname
-    hostname -F /etc/hostname
+    sudo echo "MAP-CITY-0" > /etc/hostname
+    sudo hostname -F /etc/hostname
 
 
 ## Hosts File Self Entry
@@ -91,35 +98,30 @@ where:
 ## Message of the Day
 Set the Message of the Day on the server with the following command.
 
-    echo "Welcome to $hostname part of the MAP (Monero Archival Project). Project coordinator : IsthmusCrypto. Infra Coordinator : SerHack. Any issues should be reported to the Project Coordinator" > /etc/motd
+    sudo echo "Welcome to $hostname part of the MAP (Monero Archival Project). Project coordinator : IsthmusCrypto. Infra Coordinator : SerHack. Any issues should be reported to the Project Coordinator" > /etc/motd
 
 
 
 ## MAP User Account
 1. Create the user account ```map```.
 
-    ```adduser map```
+    ```sudo adduser map```
 
 2. Add ```map``` to ```sudo``` group so it can ```sudo```.
 
-    ```usermod -aG sudo map```
+    ```sudo usermod -aG sudo map```
 
 3. Create ```sshusers``` group (used by ```sshd_config AllowGroups```).
 
-    ```groupadd sshusers```
+    ```sudo groupadd sshusers```
 
 4. Add ```map``` to ```sshusers``` group.
 
-    ```adduser map sshusers```
+    ```sudo adduser map sshusers```
 
 
 ## sshd Configuration
 Configure sshd via its configuration file ```/etc/ssh/sshd_config``` as follows.
-
-Each setting goes on its own line, ex:
-
-    setting1 A
-    setting2 B
 
 ### 1. Add Custom Settings
 Add the following settings.
@@ -150,16 +152,14 @@ The following default settings can remain.
 | ```Subsystem sftp /usr/lib/openssh/sftp-server``` |
 
 ### 3. Disable All Other Settings
-All other settings in the file that do not appear in the table below should be disabled by commenting the line with ```#``` at the beginning, ex:
-
-    #disabled-setting3 C
+All other settings in the file that do not appear in the table below should be disabled by commenting the line with ```#``` at the beginning, ex: ```#AddressFamily any```
 
 ### 4. Add Authorized Keys
 1. Create the file ```/home/map/.ssh/authorized_keys```.
 
 2. Add MAP's public SSH key to the file as one line.
 
-```ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDLA0wn8PNAF0CyOBIk/E5sYG+ZlHhNIrcEbAYBbslAj4aVWnIl48JjWjy4b1Gqg5Xgm8iN8fFVpBwrSbs/HEIfJEuEOWEDup28TIv3qn2Ks1cq6SrpOeto6IKb+DAK0+GTBWa19bkr/ECnb35xvtKd4Mk9Cl9gjUOcIM6WNd7DnZ8DpOrS2kxyY7lY6OyAIKY/chI5dj4xQs/PRZr1t2Rpx0rInvPv5WNHHmAGHoaSYGqiZxwEAFDT76B9wpUz0vJrlqzgNB8u3ir9vn270nNYsD10UFBfFblodxZBBhBgPETQWvDzoDhQU35K/R0hnVK7oSzmCkBP4gOwPsWtyTL8UMjnWZbpNTDaAvVx3nNINHVP94BjBOMT7tZ8Xlkw8PAG4LPoXsxu3M1ImxP8hx4gERwOkQfvF71zkNGfll9uhhjSxwB47YTh1oh8kg0Nmq6hi9IlFHSYLStZ+6HfQockeXDSAwA2DMcn9ubaVwpVlkq9HJtQ7bjxhkE12IY47opVxLiSzQqx3jS7bpG1tl2gGzqocuU7QB/RbQtg1s2gUN7Yl/YyIF23agslEwIdJlBsnXEdRv4X4sMxDgUuTEWcbCfYctUojnTkfpLhvPdrKrQNsV8ObRQnwDgMGZxAN2cSVfr4NTcvbEUwtpLZqhoW/Ys9eQ8dUwnLVdf7QkXcCQ== map@node```
+```ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDLA0wn8PNAF0CyOBIk/E5sYG+ZlHhNIrcEbAYBbslAj4aVWnIl48JjWjy4b1Gqg5Xgm8iN8fFVpBwrSbs/HEIfJEuEOWEDup28TIv3qn2Ks1cq6SrpOeto6IKb+DAK0+GTBWa19bkr/ECnb35xvtKd4Mk9Cl9gjUOcIM6WNd7DnZ8DpOrS2kxyY7lY6OyAIKY/chI5dj4xQs/PRZr1t2Rpx0rInvPv5WNHHmAGHoaSYGqiZxwEAFDT76B9wpUz0vJrlqzgNB8u3ir9vn270nNYsD10UFBfFblodxZBBhBgPETQWvDzoDhQU35K/R0hnVK7oSzmCkBP4gOwPsWtyTL8UMjnWZbpNTDaAvVx3nNINHVP94BjBOMT7tZ8Xlkw8PAG4LPoXsxu3M1ImxP8hx4gERwOkQfvF71zkNGfll9uhhjSxwB47YTh1oh8kg0Nmq6hi9IlFHSYLStZ+6HfQockeXDSAwA2DMcn9ubaVwpVlkq9HJtQ7bjxhkE12IY47opVxLiSzQqx3jS7bpG1tl2gGzqocuU7QB/RbQtg1s2gUN7Yl/YyIF23agslEwIdJlBsnXEdRv4X4sMxDgUuTEWcbCfYctUojnTkfpLhvPdrKrQNsV8ObRQnwDgMGZxAN2cSVfr4NTcvbEUwtpLZqhoW/Ys9eQ8dUwnLVdf7QkXcCQ== map@map-city-0```
 
 3. Add other public SSH keys as desired.
 
@@ -177,29 +177,38 @@ With the above configuration:
 | ssh login command | ssh response |
 | - | - |
 | ```ssh map-city-0``` | ```Connection refused``` |
-| ```ssh map-city-0 -p 4422``` (and client DOES NOT have key in ```authorized_keys```) | ```Permission denied (publickey)``` |
-| ```ssh map-city-0 -p 4422``` (and client DOES have key in ```authorized_keys``` ) | Login is successful |
+| ```ssh map-city-0 -p 4422 -i ~/.ssh/map``` (and client DOES NOT have key in ```authorized_keys```) | ```Permission denied (publickey)``` |
+| ```ssh map-city-0 -p 4422 -i ~/.ssh/map``` (and client DOES have key in ```authorized_keys``` ) | Login is successful |
 
 # monerod-archive Setup
 
-## Filesystem Directories (TODO)
-Create the following directories under the ```map``` account.
+## Filesystem Directories
+```monerod-archive``` requires the following directories.
 
-| Directory | Purpose |
-| - | - |
-| ```/usr/bin/monero``` | Application |
-| ```/var/lib/monero``` | Data (aka ```.bitmonero```) |
-| ```/var/log/monero``` | Logs |
-| ```/opt/monerodarchive``` | monerod-archive output |
+| Directory | Purpose | Permissions |
+| - | - | - |
+| ```/usr/bin/monero``` | Application | 755 |
+| ```/var/lib/monero``` | Data (aka ```.bitmonero```) | 751 |
+| ```/var/log/monero``` | Logs | 644 |
+| ```/opt/monerodarchive``` | monerod-archive output | 666 |
 
-Set permissions on these directories via: ```chmod ??? directory```
-
-
-## Download monerod-archive (TODO)
+For each directory, replace the directory name and permissions value into the following commmands:
 
 ```
-wget https://downloads.getmonero.org/linux64
-tar -vxf ./linux64
+# Create directory
+sudo mkdir /usr/bin/monero
+# Set owner to map user, map group
+sudo chown map:map /usr/bin/monero
+# Set directory permissions
+sudo chown 755 /usr/bin/monero
+```
+
+## Download monerod-archive (DRAFT)
+
+```
+cd /usr/bin/monero
+wget https://github.com/neptuneresearch/monerod-archive/releases/download/0.07/monerod-archive-v7-linux-amd64.tar.gz
+tar -vxf ./monerod-archive-v7-linux-amd64.tar.gz
 ```
 
 ## monerod-archive Configuration File
@@ -227,6 +236,11 @@ rpc-bind-ip=127.0.0.1
 rpc-bind-port=18081
 ```
 
+
+## monerod-archive Manual Launch
+Use the following command to launch ```monerod-archive``` with the configuration file.
+
+    sudo /usr/bin/monero/monerod-archive-v7 --detach --config-file /etc/monerod-archive.conf
 
 ## monerod-archive Systemd Service (TODO)
 
@@ -276,7 +290,7 @@ WantedBy=multi-user.target
 Todo - logrotated.
 
 
-# collectd Setup (TODO)
+# collectd Setup
 
 ## Install
 
