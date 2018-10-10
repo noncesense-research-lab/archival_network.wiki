@@ -123,6 +123,8 @@ Set the Message of the Day on the server with the following command.
 ## sshd Configuration
 Configure sshd via its configuration file ```/etc/ssh/sshd_config``` as follows.
 
+Recommend to first backup original configuration file for future reference.
+
 ### 1. Add Custom Settings
 Add the following settings.
 
@@ -155,13 +157,15 @@ The following default settings can remain.
 All other settings in the file that do not appear in the table below should be disabled by commenting the line with ```#``` at the beginning, ex: ```#AddressFamily any```
 
 ### 4. Add Authorized Keys
-1. Create the file ```/home/map/.ssh/authorized_keys```.
+1. Create the folder ```/home/map/.ssh``` and ```chmod 700 /home/map/.ssh```.
 
-2. Add MAP's public SSH key to the file as one line.
+2. Create the file ```/home/map/.ssh/authorized_keys``` and ```chmod 600 /home/map/.ssh/authorized_keys```.
+
+3. Add MAP's public SSH key to the file as one line.
 
 ```ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDLA0wn8PNAF0CyOBIk/E5sYG+ZlHhNIrcEbAYBbslAj4aVWnIl48JjWjy4b1Gqg5Xgm8iN8fFVpBwrSbs/HEIfJEuEOWEDup28TIv3qn2Ks1cq6SrpOeto6IKb+DAK0+GTBWa19bkr/ECnb35xvtKd4Mk9Cl9gjUOcIM6WNd7DnZ8DpOrS2kxyY7lY6OyAIKY/chI5dj4xQs/PRZr1t2Rpx0rInvPv5WNHHmAGHoaSYGqiZxwEAFDT76B9wpUz0vJrlqzgNB8u3ir9vn270nNYsD10UFBfFblodxZBBhBgPETQWvDzoDhQU35K/R0hnVK7oSzmCkBP4gOwPsWtyTL8UMjnWZbpNTDaAvVx3nNINHVP94BjBOMT7tZ8Xlkw8PAG4LPoXsxu3M1ImxP8hx4gERwOkQfvF71zkNGfll9uhhjSxwB47YTh1oh8kg0Nmq6hi9IlFHSYLStZ+6HfQockeXDSAwA2DMcn9ubaVwpVlkq9HJtQ7bjxhkE12IY47opVxLiSzQqx3jS7bpG1tl2gGzqocuU7QB/RbQtg1s2gUN7Yl/YyIF23agslEwIdJlBsnXEdRv4X4sMxDgUuTEWcbCfYctUojnTkfpLhvPdrKrQNsV8ObRQnwDgMGZxAN2cSVfr4NTcvbEUwtpLZqhoW/Ys9eQ8dUwnLVdf7QkXcCQ== map@map-city-0```
 
-3. Add other public SSH keys as desired.
+4. Add other public SSH keys as desired.
 
 ### 5. Apply Configuration
 After configuring, restart ssh.
@@ -176,9 +180,9 @@ With the above configuration:
 
 | ssh login command | ssh response |
 | - | - |
-| ```ssh map-city-0``` | ```Connection refused``` |
-| ```ssh map-city-0 -p 4422 -i ~/.ssh/map``` (and client DOES NOT have key in ```authorized_keys```) | ```Permission denied (publickey)``` |
-| ```ssh map-city-0 -p 4422 -i ~/.ssh/map``` (and client DOES have key in ```authorized_keys``` ) | Login is successful |
+| ```ssh map@map-city-0``` | ```Connection refused``` |
+| ```ssh map@map-city-0 -p 4422 -i ~/.ssh/map``` (and client DOES NOT have key in ```authorized_keys```) | ```Permission denied (publickey)``` |
+| ```ssh map@map-city-0 -p 4422 -i ~/.ssh/map``` (and client DOES have key in ```authorized_keys``` ) | Login is successful |
 
 # monerod-archive Setup
 
@@ -236,6 +240,12 @@ rpc-bind-ip=127.0.0.1
 rpc-bind-port=18081
 ```
 
+Set owner and permissions as follows.
+
+```
+sudo chown map:map /etc/monerod-archive.conf
+sudo chmod 644 /etc/monerod-archive.conf
+```
 
 ## monerod-archive Manual Launch
 Use the following command to launch ```monerod-archive``` with the configuration file.
