@@ -3,9 +3,9 @@
 Authors: @neptuneresearch @serhack
 
 ## Usage
-See ```/map_vps_setup_files``` for the configuration files referenced in this document.  
+See ```/map_vps_setup_files``` for configuration files.  
   
-See ```/map_vps_setup_scripts``` for bash scripts referenced in each section.  
+See ```/map_vps_setup_scripts``` for bash scripts for each section.  
 The first script ```0_map_vps_setup.sh``` will set all of the scripts as executable and proceed to run them all, pausing for user keypress after each section completes.
 
 
@@ -121,11 +121,18 @@ Set the Message of the Day on the server with the following command.
 
 
 ## sshd Configuration
+
+Recommend to first backup original configuration file ```/etc/ssh/sshd_config``` for future reference.
+
+### Quick Configuration
+1. Install the file ```map_vps_setup_files/sshd_config``` as ```/etc/ssh/sshd_config```.
+
+2. Skip to step 4 of the Full Configuration.
+
+### Full Configuration
 Configure sshd via its configuration file ```/etc/ssh/sshd_config``` as follows.
 
-Recommend to first backup original configuration file for future reference.
-
-### 1. Add Custom Settings
+#### 1. Add Custom Settings
 Add the following settings.
 
 | Setting | Description |
@@ -141,7 +148,7 @@ Add the following settings.
 | ```Protocol 2``` | Disable SSH protocol V1 |
 | ```AllowGroups sshusers``` | Only allow login from users of group ```sshusers``` |
 
-### 2. Check Default Settings
+#### 2. Check Default Settings
 The following default settings can remain.
 
 | Default Setting |
@@ -153,29 +160,25 @@ The following default settings can remain.
 | ```AcceptEnv LANG LC_*``` |
 | ```Subsystem sftp /usr/lib/openssh/sftp-server``` |
 
-### 3. Disable All Other Settings
+#### 3. Disable All Other Settings
 All other settings in the file that do not appear in the table below should be disabled by commenting the line with ```#``` at the beginning, ex: ```#AddressFamily any```
 
-### 4. Add Authorized Keys
+#### 4. Add Authorized Keys
 1. Create the folder ```/home/map/.ssh``` and ```chmod 700 /home/map/.ssh```.
 
-2. Create the file ```/home/map/.ssh/authorized_keys``` and ```chmod 600 /home/map/.ssh/authorized_keys```.
+2. Install the file ```/map_vps_setup_files/authorized_keys``` as ```/home/map/.ssh/authorized_keys``` and ```chmod 600 /home/map/.ssh/authorized_keys```.
 
-3. Add MAP's public SSH key to the file as one line.
+3. Add other public SSH keys as desired.
 
-```ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDLA0wn8PNAF0CyOBIk/E5sYG+ZlHhNIrcEbAYBbslAj4aVWnIl48JjWjy4b1Gqg5Xgm8iN8fFVpBwrSbs/HEIfJEuEOWEDup28TIv3qn2Ks1cq6SrpOeto6IKb+DAK0+GTBWa19bkr/ECnb35xvtKd4Mk9Cl9gjUOcIM6WNd7DnZ8DpOrS2kxyY7lY6OyAIKY/chI5dj4xQs/PRZr1t2Rpx0rInvPv5WNHHmAGHoaSYGqiZxwEAFDT76B9wpUz0vJrlqzgNB8u3ir9vn270nNYsD10UFBfFblodxZBBhBgPETQWvDzoDhQU35K/R0hnVK7oSzmCkBP4gOwPsWtyTL8UMjnWZbpNTDaAvVx3nNINHVP94BjBOMT7tZ8Xlkw8PAG4LPoXsxu3M1ImxP8hx4gERwOkQfvF71zkNGfll9uhhjSxwB47YTh1oh8kg0Nmq6hi9IlFHSYLStZ+6HfQockeXDSAwA2DMcn9ubaVwpVlkq9HJtQ7bjxhkE12IY47opVxLiSzQqx3jS7bpG1tl2gGzqocuU7QB/RbQtg1s2gUN7Yl/YyIF23agslEwIdJlBsnXEdRv4X4sMxDgUuTEWcbCfYctUojnTkfpLhvPdrKrQNsV8ObRQnwDgMGZxAN2cSVfr4NTcvbEUwtpLZqhoW/Ys9eQ8dUwnLVdf7QkXcCQ== map@map-city-0```
-
-4. Add other public SSH keys as desired.
-
-### 5. Apply Configuration
+#### 5. Apply Configuration
 After configuring, restart ssh.
 
     sudo systemctl restart ssh
 
-### 6. Troubleshooting
+#### 6. Troubleshooting
 If ssh fails to restart because of bad configuration, you can find the invalid configuration line(s) in the syslog at ```/var/log/syslog```.
 
-### 7. Expected ssh Responses
+#### 7. Expected ssh Responses
 With the above configuration:
 
 | ssh login command | ssh response |
@@ -207,107 +210,47 @@ sudo chown map:map /usr/bin/monero
 sudo chown 755 /usr/bin/monero
 ```
 
-## Download monerod-archive (DRAFT)
+## Download monerod-archive
 
 ```
 cd /usr/bin/monero
-wget https://github.com/neptuneresearch/monerod-archive/releases/download/0.07/monerod-archive-v7-linux-amd64.tar.gz
-tar -vxf ./monerod-archive-v7-linux-amd64.tar.gz
+wget https://github.com/neptuneresearch/monerod-archive/releases/download/0.08/monerod-archive-v8-linux-amd64.tar.gz
+tar -vxf ./monerod-archive-v8-linux-amd64.tar.gz
 ```
 
 ## monerod-archive Configuration File
-Create the following file: ```/etc/monerod-archive.conf```
+1. Install the file ```/map_vps_setup_files/monerod-archive.conf``` as ```/etc/monerod-archive.conf```.
 
-```
-##############################################################
-#  Monero Archival Project
-#  monerod-archive-v7
-#
-#  Location: /etc/monerod-archive.conf
-##############################################################
+2. Set owner and permissions as follows.
 
-# Daemon
-data-dir=/var/lib/monero
-log-file=/var/log/monero/monerod-archive.log
-hide-my-port=true
+```sudo chown map:map /etc/monerod-archive.conf```  
+```sudo chmod 644 /etc/monerod-archive.conf```  
 
-# MAP Logging
-log-level=1
-show-time-stats=1
+## monerod-archive Systemd Service
 
-# MAP RPC local only
-rpc-bind-ip=127.0.0.1
-rpc-bind-port=18081
-```
+1. Install the file ```/map_vps_setup_files/monerod-archive.service``` as ```/etc/systemd/system/monerod-archive.service```.
 
-Set owner and permissions as follows.
+2. Reload systemd service files: ```sudo systemctl daemon-reload```
 
-```
-sudo chown map:map /etc/monerod-archive.conf
-sudo chmod 644 /etc/monerod-archive.conf
-```
+3. Enable monerod-archive service at startup: ```sudo systemctl enable monerod-archive```
 
-## monerod-archive Manual Launch
-Use the following command to launch ```monerod-archive``` with the configuration file.
+4. Start monerod-archive service now: ```sudo systemctl start monerod-archive```
 
-    sudo /usr/bin/monero/monerod-archive-v7 --detach --config-file /etc/monerod-archive.conf
-
-## monerod-archive Systemd Service (TODO)
-
-### Create Service File
-Create the following file: ```/etc/systemd/system/monerod-archive.service```
-
-```
-##############################################################
-#  Monero Archival Project
-#  monerod-archive-v7 
-#
-#  Location: /etc/systemd/system/monerod-archive.service
-##############################################################
-
-[Unit]
-Description=Monero Archive Full Node
-After=network.target
-
-[Service]
-User=map
-Group=map
-WorkingDirectory=~
-
-# Clearnet config
-Type=forking
-PIDFile=/home/map/monerod-archive.pid
-ExecStart=/usr/bin/monero/monerod-archive-v7 --detach --config-file /etc/monerod-archive.conf --pidfile /home/map/monerod-archive.pid
-
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-### Start Service
-
-    sudo systemctl daemon-reload
-    sudo systemctl enable monerod-archive
-    sudo systemctl start monerod-archive
-
-### Service Status
-
-    sudo systemctl status monerod-archive
+5. Check status of monerod-archive service: ```sudo systemctl status monerod-archive```
 
 
-# Logging Setup (TODO)
-Todo - logrotated.
+# monerod-archive Logrotate Setup
+Install the file ```/map_vps_setup_files/monerod-archive.logrotate.conf``` as ```/etc/logrotate.d/monerod-archive```.
 
 
 # collectd Setup
 
-## Install
+## Install collectd
 
     apt−get install collectd collectd-utils
 
 ## Quick Configuration
-Copy ```map_vps_setup_files/collectd.conf``` into ```/etc/collectd/collectd.conf```.
+Install the file ```map_vps_setup_files/collectd.conf``` as ```/etc/collectd/collectd.conf```.
 
 ## Full Configuration
 1. Edit the file ```/etc/collectd/collectd.conf``` and enable the plugin "Network". The other plugins (cpu, df etc..) have been already enabled . [A list of plugins that can be set up.](https://collectd.org/wiki/index.php/Table_of_Plugins)
