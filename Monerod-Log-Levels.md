@@ -2,11 +2,64 @@
 
 **Applies to**: Monero 0.12.3.0
 
+## Table of Contents
+- [Category List from Daemon RPC Documentation](#category-list-from-daemon-rpc-documentation)
+- [Log Categories per C++ Class](#log-categories-per-c-class)
+- [Log Level](#log-level)
+- [Daemon Log Level](#daemon-log-level)
+
+## Category List from Daemon RPC Documentation
+
+Source: [Monero Project Daemon RPC documentation: set_log_categories](https://getmonero.org/resources/developer-guides/daemon-rpc.html#set_log_categories)
+
+- account
+- bcutil
+- blockchain
+- blockchain.db
+- blockchain.db.lmdb
+- bulletproofs
+- checkpoints
+- cn
+- cn.block_queue
+- daemon
+- daemon.rpc
+- debugtools.deserialize
+- debugtools.objectsizes
+- default  
+- device.ledger
+- difficulty
+- hardfork
+- i18n
+- logging  
+- miner
+- multisig
+- net  
+- net.cn
+- net.dl
+- net.dns
+- net.http  
+- net.p2p  
+- net.throttle  
+- perf
+- ringct
+- stacktrace
+- tests.core
+- txpool
+- updates
+- WalletAPI
+- wallet.gen_multisig
+- wallet.ringdb
+- wallet.rpc
+- wallet.simplewallet
+- wallet.wallet2
+- ```*``` for all facilities  
+- **Empty** to disable logging
+
+## Log Categories per C++ Class
+
 Every Monero source file defines the log category for its class at the top. The following list of Log Categories may be generated via this ```grep``` command:
 
     grep -r "define MONERO_DEFAULT_LOG_CATEGORY" monero/src/* > log_categories.txt
-
-## Log Categories
 
 Monero Class | Log Category
 ------- | -------
@@ -84,7 +137,7 @@ According to [monero-project/monero@5833d66](https://github.com/monero-project/m
 
 ## Daemon Log Level
 These are preset combinations of Log Categories and Log Levels.  
-Source: [contrib/epee/src/mlog.cpp get_default_categories](https://github.com/monero-project/monero/blob/master/contrib/epee/src/mlog.cpp#L94)
+Source: [contrib/epee/src/mlog.cpp: get_default_categories()](https://github.com/monero-project/monero/blob/master/contrib/epee/src/mlog.cpp#L94)
 
 Daemon Log Level | Result
 ------------ | -------------
