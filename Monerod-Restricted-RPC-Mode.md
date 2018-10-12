@@ -47,6 +47,6 @@ Callers provide this parameter as ```include_sensitive_data = !restricted```; so
 
 | RPC method | Restricted mode rule |
 | - | - |
-| get_info | free_space is set to MAX_INT instead of real free space value |
-| get_random_outs | limits size of request 'amounts' (< 100) and 'outs_count' (< MAX_RESTRICTED_FAKE_OUTS_COUNT) |
-| get_outs | limits size of request 'outputs' (< MAX_RESTRICTED_GLOBAL_FAKE_OUTS_COUNT |
+| get_info | free_space is set to ```MAX_INT``` instead of real free space value |
+| get_random_outs | limits size of request ```amounts``` (```< 100```) and ```outs_count``` (```< MAX_RESTRICTED_FAKE_OUTS_COUNT```) |
+| get_outs | limits size of request ```outputs``` (```< MAX_RESTRICTED_GLOBAL_FAKE_OUTS_COUNT```) |
