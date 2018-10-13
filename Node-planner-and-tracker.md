@@ -1,7 +1,7 @@
 Ideally, we operate with 
 -  Normal archival node on each continent
--  One archival node configured for use as a remote node (wherever)
 -  One archival node running previous version of software (wherever)
+-  One archival node configured for use as a remote node (wherever, lower priority)
 
 Thoughts? Here's an example of what this might look like:
 
