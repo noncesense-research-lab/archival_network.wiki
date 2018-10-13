@@ -195,7 +195,7 @@ With the above configuration:
 ```monerod-archive``` requires the following directories.
 
 | Directory | Purpose |
-| - | - | - |
+| - | - |
 | ```/usr/bin/monero``` | Application |
 | ```/var/lib/monero``` | Data (aka ```.bitmonero```) |
 | ```/var/log/monero``` | Logs |
