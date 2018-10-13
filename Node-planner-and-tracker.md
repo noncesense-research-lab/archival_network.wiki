@@ -1,6 +1,6 @@
 Ideally, we operate with 
--  Normal archival node on each continent
--  One archival node running previous version of software (wherever)
+-  Normal archival node on each continent (Currently: EU, Asia, North America)
+-  One archival node running previous version of software (wherever, currently London)
 -  One archival node configured for use as a remote node (wherever, lower priority)
 
 Thoughts? Here's an example of what this might look like:
