@@ -8,7 +8,7 @@ Thoughts? Here's an example of what this might look like:
 |Region | Location | IP | Version | Configuration | URL | Comment |
 | ------------- | ------------- | ------- | --------------- | ------------- | -----| ---- |
 | Africa | ??? | x.x.x.z | v 0.13.0.2 |  MAP archival node | unassigned | Does not yet exist |
-| Asia | Tokyo | x.x.106.43 | v 0.13.0.2 | MAP archival node | MAP_log_node.neptuneresearch.org | For R & D ground truth |
+| Asia | Tokyo | x.x.106.43 | v 0.13.0.2 | MAP archival node | maptokyo.neptuneresearch.org | For R & D ground truth |
 | Europe | Frankfurt | x.x.150.100 | v 0.13.0.2 | MAP archival node | unassigned | Extant |
 | North America | NYC | x.x.?.? | v 0.13.0.2 | MAP archival node | unassigned | Volunteer |
 | South America | ??? | x.x.x.z | v 0.13.0.2 | MAP archival node | unassigned | Does not yet exist |
