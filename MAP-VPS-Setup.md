@@ -98,7 +98,7 @@ where:
 ## Message of the Day
 Set the Message of the Day on the server with the following command.
 
-    sudo echo "Welcome to $hostname part of the MAP (Monero Archival Project). Project coordinator : IsthmusCrypto. Infra Coordinator : SerHack. Any issues should be reported to the Project Coordinator" > /etc/motd
+    sudo echo "Welcome to $HOSTNAME part of the MAP (Monero Archival Project). Project coordinator : IsthmusCrypto. Infra Coordinator : SerHack. Any issues should be reported to the Project Coordinator" > /etc/motd
 
 
 
