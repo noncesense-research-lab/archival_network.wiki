@@ -170,6 +170,8 @@ All other settings in the file that do not appear in the table below should be d
 
 3. Add other public SSH keys as desired.
 
+4. Set owner on ```/home/map/.ssh``` and its contents: ```sudo chown -R map:map /home/map/.ssh```
+
 #### 5. Apply Configuration
 After configuring, restart ssh.
 
@@ -192,14 +194,16 @@ With the above configuration:
 ## Filesystem Directories
 ```monerod-archive``` requires the following directories.
 
-| Directory | Purpose | Permissions |
+| Directory | Purpose |
 | - | - | - |
-| ```/usr/bin/monero``` | Application | 755 |
-| ```/var/lib/monero``` | Data (aka ```.bitmonero```) | 751 |
-| ```/var/log/monero``` | Logs | 644 |
-| ```/opt/monerodarchive``` | monerod-archive output | 666 |
+| ```/usr/bin/monero``` | Application |
+| ```/var/lib/monero``` | Data (aka ```.bitmonero```) |
+| ```/var/log/monero``` | Logs |
+| ```/opt/monerodarchive``` | monerod-archive output |
 
-For each directory, replace the directory name and permissions value into the following commmands:
+All directories should have permissions ```755``` and owner ```map:map```.
+
+For each directory, replace the directory name into the following commmands:
 
 ```
 # Create directory
