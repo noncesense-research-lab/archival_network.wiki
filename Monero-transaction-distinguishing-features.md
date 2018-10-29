@@ -1,7 +1,7 @@
 What quantities can be set to unusual or revealing values, increasing risk of transaction linkability?
 
--  Number of ring members - fixed
--  Fees
+-  Number of ring members - *(fixed in Oct 2018)*
+-  Arbitrary fees
 -  Number of inputs
 -  Number of outputs
 -  tx_extra field
