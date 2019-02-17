@@ -1,4 +1,3 @@
-Neptune Research  
 Last updated: 2-17-18
 
 ## Reorg
