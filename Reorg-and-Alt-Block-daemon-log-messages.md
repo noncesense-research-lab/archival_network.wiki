@@ -1,4 +1,3 @@
-# Reorg and Alt Block daemon log messages
 Neptune Research  
 Last updated: 2-17-18
 
